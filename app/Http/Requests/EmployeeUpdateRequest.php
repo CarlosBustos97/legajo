@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EmployeeUpdateRequest extends FormRequest
 {
@@ -25,7 +26,11 @@ class EmployeeUpdateRequest extends FormRequest
     {
         return [
             'name'              => 'required|string',
-            'identification'    => 'required|numeric|exists:employees,identification',
+            'identification'    => [
+                'required',
+                'numeric',
+                Rule::unique('employees', 'identification')->ignore($this->route('employee')),
+            ],
             'cellphone'         => 'required|string',
             'birth_city_id'     => 'required|exists:cities,id',
             'address'           => 'required|string'

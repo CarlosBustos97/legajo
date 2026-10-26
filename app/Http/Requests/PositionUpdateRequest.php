@@ -28,7 +28,8 @@ class PositionUpdateRequest extends FormRequest
             'identification'    => 'required|numeric|exists:employees,identification',
             'area_id'           => 'required|exists:areas,id',
             'position_id'       => 'required|exists:positions,id',
-            'role_id'           => 'required|exists:roles,id',
+            'role_id'           => 'required|array|min:1',
+            'role_id.*'         => 'integer|exists:roles,id',
             'manager_id'        => 'nullable|exists:employees,id'
         ];
     }

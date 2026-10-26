@@ -1,64 +1,64 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Legajo
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación Laravel 8 para registrar empleados, asignarles área, cargo y roles, y guardar país, departamento y ciudad de nacimiento. No calcula salarios ni genera pagos. Los catálogos de áreas, cargos y roles se cargan con los seeders; no hay pantallas para editarlos.
 
-## About Laravel
+## Requisitos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Docker, con Docker Compose.
+- No hace falta PHP ni MySQL en el sistema. El contenedor usa PHP 8.1, que es compatible con Laravel 8.75. El PHP 8.3 del sistema no se usa para arrancar esta aplicación.
+- Base de datos: MySQL 8.0, solo dentro de la red de Compose. No publica el puerto de MySQL en la máquina.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Arranque
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Desde esta carpeta:
 
-## Learning Laravel
+```text
+copy .env.example .env
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+En `.env`, deja estos valores locales. No copies este archivo a ningún sitio público.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```text
+APP_URL=http://127.0.0.1:8088
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=pp_nomi
+DB_USERNAME=pp_nomi
+DB_PASSWORD=pp_nomi
+```
 
-## Laravel Sponsors
+`DB_PASSWORD` es la misma contraseña local que `docker-compose.yml`. No es una credencial de producción.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+```text
+docker compose build
+docker compose run --rm app composer install
+docker compose run --rm app php artisan key:generate
+docker compose run --rm app php artisan migrate
+docker compose up app
+```
 
-### Premium Partners
+La aplicación queda en http://127.0.0.1:8088. El usuario y la contraseña de demostración están en `database/seeders/UserSeeder.php`. Son datos ficticios para esta máquina.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+`php artisan migrate` también ejecuta los seeders que cada migración llama. Vuelve a sembrar solo una base vacía. No ejecutes `migrate:fresh` sobre una base que quieras conservar.
 
-## Contributing
+## Parar y volver a empezar
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```text
+docker compose stop
+docker compose up app
+```
 
-## Code of Conduct
+Para una base nueva, hay que borrar el volumen de Docker de este proyecto. Eso elimina los datos de demostración de ese volumen. No lo hagas si el volumen tiene algo que quieras guardar.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Limitaciones
 
-## Security Vulnerabilities
+- El registro público de usuarios está cerrado. El acceso es con los usuarios del seeder.
+- No hay pantalla de auditoría. Los cambios se escriben en la tabla `logs`.
+- No hay mantenimiento de áreas, cargos ni roles fuera de los seeders.
+- Las claves foráneas de empleados usan `onDelete('cascade')`. Borrar una ciudad, un área, un cargo o un jefe puede borrar empleados. No está cambiado: hace falta confirmación antes de tocar las migraciones.
+- No hay pruebas de los flujos de empleados. `tests/` solo trae los ejemplos de Laravel.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Repositorio
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+El código está en `https://github.com/CarlosBustos97/legajo`. Las clases, las tablas y el nombre de la base de datos local no cambiaron.

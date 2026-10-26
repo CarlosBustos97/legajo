@@ -74,7 +74,7 @@ class EmployeeController extends Controller
             $log['detail'] = 'Creando empleado - ' . json_encode($e->getMessage());
             $log['status'] = Constant::FAIL;
             Locallog::saveOrReplace( $log );
-            return response()->json($request, Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['message' => 'No se pudo guardar el empleado.'], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -92,7 +92,7 @@ class EmployeeController extends Controller
             $log['detail'] = 'Creando empleado - ' . json_encode($e->getMessage());
             $log['status'] = Constant::FAIL;
             Locallog::saveOrReplace( $log );
-            return response()->json($request, Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['message' => 'No se pudo actualizar el empleado.'], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -102,6 +102,7 @@ class EmployeeController extends Controller
             $this->employee->deleteData($employee->id);
             $log['detail'] = 'Eliminando empleado';
             Locallog::saveOrReplace( $log );
+            return response()->json(['deleted' => true], Response::HTTP_OK);
         } catch (\Exception $e) {
             $log['detail'] = 'Eliminando empleado - ' . json_encode($e->getMessage());
             $log['status'] = Constant::FAIL;

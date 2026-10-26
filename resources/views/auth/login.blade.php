@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>Login</title>
+    <title>Legajo</title>
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -30,7 +30,7 @@
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
                         <div class="text-center">
-                            <h1 class="h4 text-gray-900 mb-4">SB ADMIN</h1>
+                            <h1 class="h4 text-gray-900 mb-4">Legajo</h1>
                         </div>
 
                         <div class="row mb-3">

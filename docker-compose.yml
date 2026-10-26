@@ -1,0 +1,33 @@
+name: pp_nomi
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: pp_nomi
+      MYSQL_USER: pp_nomi
+      MYSQL_PASSWORD: pp_nomi
+      MYSQL_ROOT_PASSWORD: pp_nomi
+    volumes:
+      - pp_nomi_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ppp_nomi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    env_file: .env
+    ports:
+      - "127.0.0.1:8088:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+volumes:
+  pp_nomi_mysql:

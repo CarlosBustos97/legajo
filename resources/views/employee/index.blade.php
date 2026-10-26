@@ -5,9 +5,6 @@
             <h6 class="m-0 font-weight-bold text-primary">Empleados</h6>
         </div>
         <div class="card-body">
-            <a href="#" class="btn btn-light  btn-circle btn-lg" id="delete" name="delete" onclick="delete()">
-                <i class="fas fa-trash" style="color: #0D6CC1"></i>
-            </a>
             <a href="#" class="btn btn-light  btn-circle btn-lg" id="add" name="add" onclick="add()">
                 <i class="fas fa-user-plus" style="color: #0D6CC1"></i>
             </a>
@@ -149,7 +146,7 @@
 
     function clearSelect() {
         let departmentSelect = $('#department');
-        let citySelect = $('#department');
+        let citySelect = $('#city');
         departmentSelect.find('option:not(:first-child)').remove();
         citySelect.find('option:not(:first-child)').remove();
     }

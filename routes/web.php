@@ -20,7 +20,7 @@ use Laravel\Sanctum\Http\Controllers\AuthenticatedSessionController;
 |
 */
 
-Auth::routes();
+Auth::routes(['register' => false]);
 Route::get('/home',[HomeController::class, 'index'])->name('home');
 Route::get('/',[HomeController::class, 'index']);
 

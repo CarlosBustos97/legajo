@@ -17,16 +17,16 @@ class UserSeeder extends Seeder
     {
         User::insert([
             [
-                'name' => 'admin',
-                'email' => 'admin@alianza.com',
-                'password' => bcrypt(123),
+                'name' => 'Ana Rios',
+                'email' => 'ana.rios@example.test',
+                'password' => bcrypt('local-demo'),
                 'remember_token' => User::generateVerificationToken(),
                 'created_at' => Carbon::now()
             ],
             [
-                'name' => 'Carlos Bustos',
-                'email' => 'carlobustos@alianza.com',
-                'password' => bcrypt(123),
+                'name' => 'Leo Martinez',
+                'email' => 'leo.martinez@example.test',
+                'password' => bcrypt('local-demo'),
                 'remember_token' => User::generateVerificationToken(),
                 'created_at' => Carbon::now()
             ]

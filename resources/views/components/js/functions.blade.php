@@ -48,7 +48,7 @@
     const successDelete =((response) => {
         Swal.fire({
             title: 'Confirmación',
-            html: 'El resgitro ha sido eliminado exitosamente',
+            html: 'El registro ha sido eliminado.',
             timer: 3000,
             timerProgressBar: true,
             didOpen: () => {

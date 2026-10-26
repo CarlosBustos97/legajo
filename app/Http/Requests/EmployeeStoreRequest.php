@@ -25,7 +25,7 @@ class EmployeeStoreRequest extends FormRequest
     {
         return [
             'name'              => 'required|string',
-            'identification'    => 'required|numeric|unique:employees,identification,except,id',
+            'identification'    => 'required|numeric|unique:employees,identification',
             'cellphone'         => 'required|string',
             'birth_city_id'     => 'required|exists:cities,id',
             'address'           => 'required|string'

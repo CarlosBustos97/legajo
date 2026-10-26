@@ -20,10 +20,10 @@ class EmployeeSeeder extends Seeder
                 'birth_city_id' => 1,
                 'area_id' => 1,
                 'position_id' => 1,
-                'identification' => 1234679,
-                'cellphone' => "4652358",
-                'address' => 'calle 90 #12-20',
-                'name' => 'Carlos Bustos',
+                'identification' => 10000001,
+                'cellphone' => '3000000000',
+                'address' => 'Calle 10 #20-30',
+                'name' => 'Ana Rios',
                 'created_at' => Carbon::now(),
 
         ]);
