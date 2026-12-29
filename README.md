@@ -1,24 +1,46 @@
 # Legajo
 
-Aplicación Laravel 8 para registrar empleados, asignarles área, cargo y roles, y guardar país, departamento y ciudad de nacimiento. No calcula salarios ni genera pagos. Los catálogos de áreas, cargos y roles se cargan con los seeders; no hay pantallas para editarlos.
+Aplicación web desarrollada con Laravel para administrar información de empleados y organizar su relación con áreas, cargos y roles. También permite registrar información geográfica de nacimiento.
+
+Es un proyecto de portafolio centrado en operaciones de gestión de empleados y persistencia relacional.
+
+## Funcionalidades
+
+- Registro y consulta de empleados.
+- Asociación de empleados con áreas, cargos y roles.
+- Registro de país, departamento y ciudad de nacimiento.
+- Carga inicial de catálogos mediante seeders.
+- Registro de cambios en una tabla de logs.
+
+**Alcance:** la aplicación no calcula salarios ni genera pagos. Los catálogos se administran mediante seeders y no cuentan con pantallas de mantenimiento.
+
+## Stack tecnológico
+
+- PHP
+- Laravel 8
+- MySQL 8
+- Docker y Docker Compose
+
+El contenedor utiliza PHP 8.1, compatible con la versión de Laravel del proyecto.
 
 ## Requisitos
 
-- Docker, con Docker Compose.
-- No hace falta PHP ni MySQL en el sistema. El contenedor usa PHP 8.1, que es compatible con Laravel 8.75. El PHP 8.3 del sistema no se usa para arrancar esta aplicación.
-- Base de datos: MySQL 8.0, solo dentro de la red de Compose. No publica el puerto de MySQL en la máquina.
+- Docker.
+- Docker Compose.
 
-## Arranque
+No es necesario instalar PHP ni MySQL directamente en el equipo: los servicios se ejecutan en contenedores.
 
-Desde esta carpeta:
+## Configuración y ejecución
 
-```text
+1. Desde la raíz del proyecto, crea el archivo de entorno:
+
+```bash
 copy .env.example .env
 ```
 
-En `.env`, deja estos valores locales. No copies este archivo a ningún sitio público.
+2. Verifica la configuración local de la aplicación y la base de datos:
 
-```text
+```dotenv
 APP_URL=http://127.0.0.1:8088
 DB_CONNECTION=mysql
 DB_HOST=mysql
@@ -28,9 +50,11 @@ DB_USERNAME=pp_nomi
 DB_PASSWORD=pp_nomi
 ```
 
-`DB_PASSWORD` es la misma contraseña local que `docker-compose.yml`. No es una credencial de producción.
+Estos valores corresponden al entorno Docker local del proyecto. No son credenciales para producción.
 
-```text
+3. Construye e inicia el entorno:
+
+```bash
 docker compose build
 docker compose run --rm app composer install
 docker compose run --rm app php artisan key:generate
@@ -38,27 +62,33 @@ docker compose run --rm app php artisan migrate
 docker compose up app
 ```
 
-La aplicación queda en http://127.0.0.1:8088. El usuario y la contraseña de demostración están en `database/seeders/UserSeeder.php`. Son datos ficticios para esta máquina.
+La aplicación queda disponible en `http://127.0.0.1:8088`.
 
-`php artisan migrate` también ejecuta los seeders que cada migración llama. Vuelve a sembrar solo una base vacía. No ejecutes `migrate:fresh` sobre una base que quieras conservar.
+Los datos de demostración se definen en `database/seeders`.
 
-## Parar y volver a empezar
+## Detener el entorno
 
-```text
+```bash
 docker compose stop
 docker compose up app
 ```
 
-Para una base nueva, hay que borrar el volumen de Docker de este proyecto. Eso elimina los datos de demostración de ese volumen. No lo hagas si el volumen tiene algo que quieras guardar.
+Para reiniciar la base de datos desde cero es necesario eliminar el volumen de Docker correspondiente. Esta operación elimina los datos almacenados en ese volumen.
 
-## Limitaciones
+## Modelo funcional y consideraciones
 
-- El registro público de usuarios está cerrado. El acceso es con los usuarios del seeder.
-- No hay pantalla de auditoría. Los cambios se escriben en la tabla `logs`.
-- No hay mantenimiento de áreas, cargos ni roles fuera de los seeders.
-- Las claves foráneas de empleados usan `onDelete('cascade')`. Borrar una ciudad, un área, un cargo o un jefe puede borrar empleados. No está cambiado: hace falta confirmación antes de tocar las migraciones.
-- No hay pruebas de los flujos de empleados. `tests/` solo trae los ejemplos de Laravel.
+- El registro público de usuarios está deshabilitado; el acceso utiliza los usuarios definidos por los seeders.
+- Las áreas, cargos y roles se cargan inicialmente mediante seeders.
+- Los cambios se registran en la tabla `logs`; no existe una pantalla de auditoría.
+- Las relaciones de empleados utilizan algunas claves foráneas con eliminación en cascada. Antes de modificar estas reglas debe revisarse el impacto sobre los registros relacionados.
+- El proyecto no cuenta todavía con pruebas específicas para los flujos de empleados; la carpeta `tests/` conserva las pruebas de ejemplo de Laravel.
 
 ## Repositorio
 
-El código está en `https://github.com/CarlosBustos97/legajo`. Las clases, las tablas y el nombre de la base de datos local no cambiaron.
+[Ver código fuente en GitHub](https://github.com/CarlosBustos97/legajo)
+
+## Autor
+
+**Carlos Bustos** — Backend Developer
+
+[GitHub](https://github.com/CarlosBustos97) · [Portafolio](https://carlosbustos97.github.io/)
